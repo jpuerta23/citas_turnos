@@ -1,0 +1,42 @@
+@model IEnumerable<SaludCitas.Models.Turno>
+@{
+    ViewData["Title"] = "Turnos en Espera";
+}
+
+<h2>Turnos en Espera</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-info">@TempData["Mensaje"]</div>
+}
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Número</th>
+        <th>Servicio</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var turno in Model)
+    {
+        <tr>
+            <td>@turno.Numero</td>
+            <td>@turno.Servicio</td>
+            <td>@turno.Estado</td>
+            <td>@turno.FechaCreacion</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<form method="post" asp-action="Siguiente">
+    <input type="hidden" name="funcionarioId" value="1" />
+    <button class="btn btn-success" type="submit">Llamar Siguiente Turno</button>
+</form>
+
+<form method="post" asp-action="Reiniciar" class="mt-2">
+    <button class="btn btn-danger">Reiniciar Turnos</button>
+</form>

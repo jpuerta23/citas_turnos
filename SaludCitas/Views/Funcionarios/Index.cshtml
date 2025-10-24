@@ -1,0 +1,41 @@
+@model IEnumerable<SaludCitas.Models.Funcionario>
+
+@{
+    ViewData["Title"] = "Funcionarios";
+}
+
+<h1>Funcionarios</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Agregar Nuevo Funcionario</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Nombre Completo</th>
+        <th>Documento</th>
+        <th>Teléfono</th>
+        <th>Email</th>
+        <th>Usuario</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var funcionario in Model)
+    {
+        <tr>
+            <td>@funcionario.NombreCompleto</td>
+            <td>@funcionario.Documento</td>
+            <td>@funcionario.Telefono</td>
+            <td>@funcionario.Email</td>
+            <td>@funcionario.Usuario</td>
+            <td>@funcionario.Rol</td>
+            <td>
+                
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

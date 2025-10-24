@@ -1,0 +1,29 @@
+@model IEnumerable<SaludCitas.Models.Afiliado>
+
+<h2>Lista de Afiliados</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Nuevo Afiliado</a>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Documento</th>
+        <th>Teléfono</th>
+        <th>Email</th>
+        <th>Carnet</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var afiliado in Model)
+    {
+        <tr>
+            <td>@afiliado.NombreCompleto</td>
+            <td>@afiliado.Documento</td>
+            <td>@afiliado.Telefono</td>
+            <td>@afiliado.Email</td>
+            <td>@afiliado.CodigoCarnet</td>
+        </tr>
+    }
+    </tbody>
+</table>

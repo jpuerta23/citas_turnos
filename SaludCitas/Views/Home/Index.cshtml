@@ -1,0 +1,49 @@
+﻿@{
+    Layout = null; // No usamos layout
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaludCitas - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+<div class="container py-5 text-center">
+    <h1 class="mb-5">Bienvenido a SaludCitas</h1>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3 col-sm-6">
+            <a class="btn btn-primary btn-lg w-100 py-4" asp-controller="Funcionarios" asp-action="Index">
+                <i class="bi bi-person-badge me-2"></i> Funcionarios
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a class="btn btn-success btn-lg w-100 py-4" asp-controller="Afiliados" asp-action="Index">
+                <i class="bi bi-people-fill me-2"></i> Afiliados
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a class="btn btn-warning btn-lg w-100 py-4" asp-controller="Turnos" asp-action="ListaEspera">
+                <i class="bi bi-calendar-check me-2"></i> Turnos
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a class="btn btn-info btn-lg w-100 py-4" asp-controller="Turnos" asp-action="Display">
+                <i class="bi bi-tv me-2"></i> Display Turnos
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    &copy; @DateTime.Now.Year SaludCitas
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

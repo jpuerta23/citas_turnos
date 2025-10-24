@@ -1,0 +1,40 @@
+@model dynamic
+@{
+    Layout = null; // Sin layout para modo pantalla completa
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Turnera - Sala de Espera</title>
+    <meta http-equiv="refresh" content="3"> <!-- Refresca cada 3 segundos -->
+    <style>
+        body { font-family: Arial; text-align: center; background: #f5f5f5; }
+        .turno-actual { font-size: 80px; margin-top: 50px; color: darkblue; }
+        .lista { margin-top: 40px; }
+        .lista li { font-size: 30px; list-style: none; }
+    </style>
+</head>
+<body>
+<h1>Turno en Atención</h1>
+
+@if (Model.TurnoActual != null)
+{
+    <div class="turno-actual">
+        <strong>@Model.TurnoActual.Servicio - @Model.TurnoActual.Numero</strong>
+    </div>
+}
+else
+{
+    <div class="turno-actual"> -- </div>
+}
+
+<h2>Próximos Turnos</h2>
+<ul class="lista">
+    @foreach (var t in Model.EnEspera)
+    {
+        <li>@t.Servicio - @t.Numero</li>
+    }
+</ul>
+</body>
+</html>
